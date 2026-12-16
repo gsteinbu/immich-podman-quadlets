@@ -27,6 +27,11 @@ for file in ./immich/*.container ./immich/*.pod; do
     envsubst '$DB_DATA_LOCATION:$UPLOAD_LOCATION:$IMMICH_VERSION:$TZ' < "$file" > "$USER_QUADLETS_DIR/$filename"
 done
 
+# Borg backup definition, run by the backup of the home-server repo
+echo "Installing the borg backup definition..."
+mkdir -p "$HOME/.config/borg-backup/services.d"
+envsubst '$UPLOAD_LOCATION' < ./immich/backup.sh > "$HOME/.config/borg-backup/services.d/immich.sh"
+
 # Automatically reload systemd so it sees the new files immediately
 echo "Reloading systemd user daemon..."
 systemctl --user daemon-reload

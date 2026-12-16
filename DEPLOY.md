@@ -4,7 +4,8 @@ The deployment script will
 - ensure the podman secret imich_db_password exsts,
 - create all necessary folders,
 - replace variables in the files (via `envsubst`) and
-- put the files in the search path for quadlets.
+- put the files in the search path for quadlets and
+- install the borg backup definition (`backup.sh`) for the backup in the home-server repo.
 
 ```shell
 . ./immich/deploy.sh
